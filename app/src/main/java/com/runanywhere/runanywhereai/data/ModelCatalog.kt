@@ -487,7 +487,7 @@ internal object ModelCatalog {
             supportsThinking = true
         ),
 
-        // Added December 2026. These files need the llama.cpp engine of an SDK release after 0.20.34.
+        // Added December 2026. These files need the llama.cpp engine of an SDK release after 0.20.38.
         SingleFileModel(
             "lfm2.5-350m-q4_k_m",
             "LiquidAI LFM2.5 350M Q4_K_M",
