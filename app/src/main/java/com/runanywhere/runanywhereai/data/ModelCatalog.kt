@@ -444,7 +444,7 @@ internal object ModelCatalog {
             LANGUAGE,
             memoryBytes = 900_000_000,
             downloadBytes = 730_895_360,
-            supportsThinking = true
+            // Always thinks and has no switch for it, so it does not claim one.
         ),
         SingleFileModel(
             "qwen3.5-2b-q4_k_m",
