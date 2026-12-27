@@ -723,7 +723,9 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             activeModel.framework ==
                 ai.runanywhere.proto.v1.InferenceFramework.INFERENCE_FRAMEWORK_QHEXRT ->
                 ReasoningOptions(mode = ReasoningMode.REASONING_MODE_OFF)
-            !activeModel.model.supports_thinking -> null
+            // No switch to turn, but such a model can still reason (LFM2.5 Thinking, Bonsai 8B).
+            !activeModel.model.supports_thinking ->
+                ReasoningOptions(include_in_output = !s.disableThinking)
             s.disableThinking -> ReasoningOptions(mode = ReasoningMode.REASONING_MODE_OFF)
             else -> ReasoningOptions(
                 mode = ReasoningMode.REASONING_MODE_ON,
@@ -914,7 +916,8 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         activeModel: RuntimeModelSnapshot,
     ) {
         val options = llmRequest.options.toLlmOptions()
-        if (options.reasoning?.includeInOutput == true) {
+        // Only a model with a thinking switch is sure to reason, so only it gets the placeholder.
+        if (options.reasoning?.includeInOutput == true && activeModel.model.supports_thinking) {
             updateReply(request, index) { it.copy(thinking = "") }
         }
         val messages = llmRequest.messages.toSdkChatMessages()
