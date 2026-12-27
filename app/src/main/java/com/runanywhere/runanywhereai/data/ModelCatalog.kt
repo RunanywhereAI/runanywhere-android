@@ -403,7 +403,7 @@ internal object ModelCatalog {
             LANGUAGE,
             248_302_272,
             contextLength = 1_024,
-            supportsThinking = true
+            // Wrote no reasoning when tested, and has no thinking switch.
         ),
         SingleFileModel(
             "bonsai-4b-q1_0",
@@ -413,7 +413,7 @@ internal object ModelCatalog {
             LANGUAGE,
             572_270_624,
             contextLength = 1_024,
-            supportsThinking = true
+            // Wrote no reasoning when tested, and has no thinking switch.
         ),
         SingleFileModel(
             "bonsai-8b-q1_0",
@@ -423,7 +423,7 @@ internal object ModelCatalog {
             LANGUAGE,
             1_158_654_496,
             contextLength = 1_024,
-            supportsThinking = true
+            // Always thinks and has no switch for it, so it does not claim one.
         ),
         SingleFileModel(
             "bonsai-27b-q1_0",
