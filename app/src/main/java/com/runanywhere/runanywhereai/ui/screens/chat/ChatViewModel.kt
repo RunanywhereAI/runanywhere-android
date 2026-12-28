@@ -723,7 +723,9 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             activeModel.framework ==
                 ai.runanywhere.proto.v1.InferenceFramework.INFERENCE_FRAMEWORK_QHEXRT ->
                 ReasoningOptions(mode = ReasoningMode.REASONING_MODE_OFF)
-            !activeModel.model.supports_thinking -> null
+            // No switch to turn, but such a model can still reason (LFM2.5 Thinking, Bonsai 8B).
+            !activeModel.model.supports_thinking ->
+                ReasoningOptions(include_in_output = !s.disableThinking)
             s.disableThinking -> ReasoningOptions(mode = ReasoningMode.REASONING_MODE_OFF)
             else -> ReasoningOptions(
                 mode = ReasoningMode.REASONING_MODE_ON,
@@ -890,7 +892,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         updateReply(request, index) { reply ->
             reply.copy(
                 text = ChatToolResultNormalizer.stripStrayToolCall(result.text),
-                thinking = result.thinking_content?.takeIf { it.isNotBlank() },
+                thinking = llmRequest.options.shownReasoning(result.thinking_content),
                 stats = generationStats(
                     tokens = outputTokens,
                     reportedTps = result.usage?.decode_tokens_per_second,
@@ -914,7 +916,8 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         activeModel: RuntimeModelSnapshot,
     ) {
         val options = llmRequest.options.toLlmOptions()
-        if (options.reasoning?.includeInOutput == true) {
+        // Only a model with a thinking switch is sure to reason, so only it gets the placeholder.
+        if (options.reasoning?.includeInOutput == true && activeModel.model.supports_thinking) {
             updateReply(request, index) { it.copy(thinking = "") }
         }
         val messages = llmRequest.messages.toSdkChatMessages()
@@ -954,8 +957,9 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
             ChatToolResultNormalizer.stripStrayToolCall(answer.toString()),
             result?.text.orEmpty(),
         )
-        val finalThinking = preferStreamedContent(thinking.toString(), result?.thinkingText.orEmpty())
-            .takeIf { it.isNotBlank() }
+        val finalThinking = llmRequest.options.shownReasoning(
+            preferStreamedContent(thinking.toString(), result?.thinkingText.orEmpty()),
+        )
         updateReply(request, index) { reply ->
             reply.copy(
                 text = ChatToolResultNormalizer.stripStrayToolCall(finalText),
@@ -986,8 +990,9 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         history: List<String> = emptyList(),
     ) {
         updateReply(request, index) { it.copy(text = ToolCallingExecutionPolicy.PROGRESS_MESSAGE) }
+        val options = generationOptions(activeModel)
         val execution = ToolCallingExecutionPolicy.plan(
-            base = generationOptions(activeModel),
+            base = options,
             registeredTools = registeredTools,
         )
         val result = try {
@@ -1030,7 +1035,7 @@ class ChatViewModel(application: Application) : AndroidViewModel(application) {
         updateReply(request, index) { reply ->
             reply.copy(
                 text = normalized.text,
-                thinking = normalized.thinking,
+                thinking = options.shownReasoning(normalized.thinking),
                 tool = toolInfo,
             )
         }
@@ -1602,6 +1607,10 @@ private fun prettyJson(raw: String): String = runCatching {
 /** Keep the longer non-empty stream transcript when terminal text is missing/truncated. */
 private fun preferStreamedContent(streamed: String, over: String): String =
     if (streamed.isNotEmpty() && (over.isEmpty() || streamed.length > over.length)) streamed else over
+
+/** The final result carries reasoning even when the user turned it off, so apply their choice here. */
+private fun RALLMGenerationOptions?.shownReasoning(reasoning: String?): String? =
+    reasoning?.takeIf { it.isNotBlank() && this?.reasoning?.include_in_output == true }
 
 private fun RALLMGenerationOptions?.toLlmOptions(): LlmOptions {
     val opts = this

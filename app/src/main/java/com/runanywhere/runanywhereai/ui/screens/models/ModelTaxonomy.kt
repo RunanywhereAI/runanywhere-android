@@ -67,7 +67,7 @@ private val orgSpecs: List<OrgSpec> = listOf(
     org(ModelOrg.GOOGLE, "gemma", "embeddinggemma", "siglip"),
     org(ModelOrg.META, "llama", "muse-glimmer", "muse_glimmer"),
     org(ModelOrg.ALIBABA, "qwen"),
-    org(ModelOrg.LIQUID, "lfm2"),
+    org(ModelOrg.LIQUID, "lfm"),
     org(ModelOrg.MISTRAL, "mistral", "ministral"),
     org(ModelOrg.HUGGING_FACE, "smollm", "smolvlm"),
     org(ModelOrg.OPENAI, "whisper"),

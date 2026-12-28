@@ -271,8 +271,8 @@ internal object ModelCatalog {
             "https://huggingface.co/LiquidAI/LFM2.5-2.6B-GGUF/resolve/main/LFM2.5-2.6B-Q4_K_M.gguf",
             LLAMA,
             LANGUAGE,
-            1_674_000_000,
-            supportsThinking = true
+            1_674_000_000
+            // Always thinks and has no switch for it, so it does not claim one.
         ),
         // Gemma
         // Gemma 4 license: Google's Gemma Terms of Use (https://ai.google.dev/gemma/terms),
@@ -403,7 +403,7 @@ internal object ModelCatalog {
             LANGUAGE,
             248_302_272,
             contextLength = 1_024,
-            supportsThinking = true
+            // Wrote no reasoning when tested, and has no thinking switch.
         ),
         SingleFileModel(
             "bonsai-4b-q1_0",
@@ -413,7 +413,7 @@ internal object ModelCatalog {
             LANGUAGE,
             572_270_624,
             contextLength = 1_024,
-            supportsThinking = true
+            // Wrote no reasoning when tested, and has no thinking switch.
         ),
         SingleFileModel(
             "bonsai-8b-q1_0",
@@ -423,7 +423,7 @@ internal object ModelCatalog {
             LANGUAGE,
             1_158_654_496,
             contextLength = 1_024,
-            supportsThinking = true
+            // Always thinks and has no switch for it, so it does not claim one.
         ),
         SingleFileModel(
             "bonsai-27b-q1_0",
@@ -435,13 +435,6 @@ internal object ModelCatalog {
             contextLength = 1_024,
             supportsThinking = true
         ),
-        // NOTE: Ternary-Bonsai GGUF (Q2_0/PQ2_0) is intentionally NOT registered.
-        // Verified via rcli this session: the pinned PrismML llama.cpp fork
-        // (prism-b9591-62061f9, see sdk/runanywhere-commons/VERSIONS) rejects it —
-        // "invalid ggml type 142" — it only added Q1_0 (plain Bonsai) support, not
-        // Ternary-Bonsai's tensor encoding. Re-enable once the fork adds it.
-        // Ternary-Bonsai MLX works fine (iOS/macOS only — no MLX on Android).
-
         // Added from the verified model list.
         SingleFileModel(
             "lfm2.5-1.2b-thinking-q4_k_m",
@@ -451,7 +444,7 @@ internal object ModelCatalog {
             LANGUAGE,
             memoryBytes = 900_000_000,
             downloadBytes = 730_895_360,
-            supportsThinking = true
+            // Always thinks and has no switch for it, so it does not claim one.
         ),
         SingleFileModel(
             "qwen3.5-2b-q4_k_m",
@@ -492,6 +485,85 @@ internal object ModelCatalog {
             memoryBytes = 6_100_000_000,
             downloadBytes = 4_984_016_416,
             supportsThinking = true
+        ),
+
+        // Added December 2026. These files need the llama.cpp engine of an SDK release after 0.20.38.
+        SingleFileModel(
+            "lfm2.5-350m-q4_k_m",
+            "LiquidAI LFM2.5 350M Q4_K_M",
+            "https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF/resolve/657e078c94084481950a2d555a941481f715536b/LFM2.5-350M-Q4_K_M.gguf",
+            LLAMA,
+            LANGUAGE,
+            memoryBytes = 500_000_000L,
+            downloadBytes = 229_312_224L,
+        ),
+        SingleFileModel(
+            "lfm2.5-1.2b-jp-202606-q4_k_m",
+            "LiquidAI LFM2.5 1.2B Japanese Q4_K_M",
+            "https://huggingface.co/LiquidAI/LFM2.5-1.2B-JP-202606-GGUF/resolve/448ba3f7d408c2f5c32cec8038612f7c1ed9f054/LFM2.5-1.2B-JP-202606-Q4_K_M.gguf",
+            LLAMA,
+            LANGUAGE,
+            memoryBytes = 1_000_000_000L,
+            downloadBytes = 730_894_624L,
+        ),
+        SingleFileModel(
+            "lfm3-1.7b-q4_k_m",
+            "LiquidAI LFM3 1.7B Q4_K_M",
+            "https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF/resolve/cd0c74c575b5c416f3011b5b4c298077f26ca8c2/LFM3-1.7B-Q4_K_M.gguf",
+            LLAMA,
+            LANGUAGE,
+            memoryBytes = 1_400_000_000L,
+            downloadBytes = 1_099_627_808L,
+            supportsThinking = true,
+        ),
+        SingleFileModel(
+            "ternary-bonsai-2-2b-q2_0",
+            "PrismML Bonsai 2 2B Q2_0",
+            "https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf/resolve/a6032a5089ac27e96be3a80c7b42d1ad0bd89887/Ternary-Bonsai-2-2B-Q2_0.gguf",
+            LLAMA,
+            LANGUAGE,
+            memoryBytes = 950_000_000L,
+            downloadBytes = 546_689_504L,
+            supportsThinking = true,
+        ),
+        SingleFileModel(
+            "ternary-bonsai-2-4b-q2_0",
+            "PrismML Bonsai 2 4B Q2_0",
+            "https://huggingface.co/prism-ml/Ternary-Bonsai-2-4B-gguf/resolve/50ebba61be85e5be07e8083db468ace0fc1bac43/Ternary-Bonsai-2-4B-Q2_0.gguf",
+            LLAMA,
+            LANGUAGE,
+            memoryBytes = 1_700_000_000L,
+            downloadBytes = 1_212_103_520L,
+            supportsThinking = true,
+        ),
+        SingleFileModel(
+            "ternary-bonsai-2-9b-q2_0",
+            "PrismML Bonsai 2 9B Q2_0",
+            "https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf/resolve/82265ccc78ddaac4700286a35e9badcc32376dd9/Ternary-Bonsai-2-9B-Q2_0.gguf",
+            LLAMA,
+            LANGUAGE,
+            memoryBytes = 3_200_000_000L,
+            downloadBytes = 2_556_640_128L,
+            supportsThinking = true,
+        ),
+        SingleFileModel(
+            "nemotron-3-nano-4b-q4_k_m",
+            "NVIDIA Nemotron 3 Nano 4B Q4_K_M",
+            "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/ba223d14e45525f7fae81db77ea8cabeb2fc6c25/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf",
+            LLAMA,
+            LANGUAGE,
+            memoryBytes = 3_400_000_000L,
+            downloadBytes = 2_837_072_864L,
+            // Wrote no reasoning when tested. Turning thinking off made it drop its tool-call tags.
+        ),
+        SingleFileModel(
+            "nemotron-3.5-bolt-e2b-q4_k_m",
+            "NVIDIA Nemotron 3.5 Bolt E2B Q4_K_M",
+            "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-2GB/resolve/2d9e14bfc11f514814d65fd3c1f7126ded6cc524/Nemotron-3.5-Bolt-E2B-Q4_K_M.gguf",
+            LLAMA,
+            LANGUAGE,
+            memoryBytes = 4_700_000_000L,
+            downloadBytes = 4_094_252_352L,
         ),
     )
 
@@ -576,9 +648,8 @@ internal object ModelCatalog {
             ),
         ),
         // NOTE: LFM2.5-VL-3B-MLX-4bit is intentionally NOT registered. MLX is an
-        // Apple-silicon runtime; there is no MLX engine on Android (see the
-        // Ternary-Bonsai note in `llm` above, and HuggingFaceHubClient's GGUF-only
-        // search sets). The GGUF row above is the runnable variant on this platform.
+        // Apple-silicon runtime; there is no MLX engine on Android (see
+        // HuggingFaceHubClient's GGUF-only search sets). The GGUF row above is the runnable variant on this platform.
         // Gemma
         MultiFileModel(
             "gemma-4-e2b-it-q8_0", "Gemma 4 E2B IT Q8_0 (Experimental)", LLAMA, MULTIMODAL, 3_000_000_000,
@@ -675,6 +746,148 @@ internal object ModelCatalog {
                 ),
             ),
             cuaProfile = FARA_PROFILE,
+        ),
+
+        // Added December 2026. Same SDK requirement as the December 2026 rows in `llm`.
+        MultiFileModel(
+            "qwen3.5-0.8b-vl-q4_0",
+            "Qwen3.5 0.8B with images Q4_0",
+            LLAMA,
+            MULTIMODAL,
+            memoryBytes = 1_250_000_000L,
+            downloadBytes = 770_382_400L,
+            files = listOf(
+                ModelFile(
+                    "https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/resolve/1c0b5292de5ccd62235595d1557c0d70d46c3d9d/Qwen3.5-0.8B-Q4_0.gguf",
+                    "Qwen3.5-0.8B-Q4_0.gguf",
+                    563_036_064L,
+                ),
+                ModelFile(
+                    "https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/resolve/1c0b5292de5ccd62235595d1557c0d70d46c3d9d/mmproj-Qwen3.5-0.8B-BF16.gguf",
+                    "mmproj-Qwen3.5-0.8B-BF16.gguf",
+                    207_346_336L,
+                ),
+            ),
+        ),
+        MultiFileModel(
+            "ternary-bonsai-2-2b-vl-q2_0",
+            "PrismML Bonsai 2 2B with images Q2_0",
+            LLAMA,
+            MULTIMODAL,
+            memoryBytes = 1_700_000_000L,
+            downloadBytes = 1_218_062_336L,
+            files = listOf(
+                ModelFile(
+                    "https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf/resolve/a6032a5089ac27e96be3a80c7b42d1ad0bd89887/Ternary-Bonsai-2-2B-Q2_0.gguf",
+                    "Ternary-Bonsai-2-2B-Q2_0.gguf",
+                    546_689_504L,
+                ),
+                ModelFile(
+                    "https://huggingface.co/prism-ml/Ternary-Bonsai-2-2B-gguf/resolve/a6032a5089ac27e96be3a80c7b42d1ad0bd89887/Ternary-Bonsai-2-2B-mmproj-BF16.gguf",
+                    "Ternary-Bonsai-2-2B-mmproj-BF16.gguf",
+                    671_372_832L,
+                ),
+            ),
+        ),
+        MultiFileModel(
+            "lfm2.5-vl-450m-q4_k_m",
+            "LiquidAI LFM2.5-VL 450M Q4_K_M",
+            LLAMA,
+            MULTIMODAL,
+            memoryBytes = 700_000_000L,
+            downloadBytes = 419_619_232L,
+            files = listOf(
+                ModelFile(
+                    "https://huggingface.co/LiquidAI/LFM2.5-VL-450M-GGUF/resolve/1abed04b6fe71314d8c446a1371c03d7c332266d/LFM2.5-VL-450M-Q4_K_M.gguf",
+                    "LFM2.5-VL-450M-Q4_K_M.gguf",
+                    229_313_568L,
+                ),
+                ModelFile(
+                    "https://huggingface.co/LiquidAI/LFM2.5-VL-450M-GGUF/resolve/1abed04b6fe71314d8c446a1371c03d7c332266d/mmproj-LFM2.5-VL-450m-BF16.gguf",
+                    "mmproj-LFM2.5-VL-450m-BF16.gguf",
+                    190_305_664L,
+                ),
+            ),
+        ),
+        MultiFileModel(
+            "lfm2.5-vl-1.6b-q4_k_m",
+            "LiquidAI LFM2.5-VL 1.6B Q4_K_M",
+            LLAMA,
+            MULTIMODAL,
+            memoryBytes = 1_900_000_000L,
+            downloadBytes = 1_586_659_584L,
+            files = listOf(
+                ModelFile(
+                    "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-GGUF/resolve/36fc16bc95133424921bcc3da009e83b2f23ffb5/LFM2.5-VL-1.6B-Q4_K_M.gguf",
+                    "LFM2.5-VL-1.6B-Q4_K_M.gguf",
+                    730_896_256L,
+                ),
+                ModelFile(
+                    "https://huggingface.co/LiquidAI/LFM2.5-VL-1.6B-GGUF/resolve/36fc16bc95133424921bcc3da009e83b2f23ffb5/mmproj-LFM2.5-VL-1.6b-BF16.gguf",
+                    "mmproj-LFM2.5-VL-1.6b-BF16.gguf",
+                    855_763_328L,
+                ),
+            ),
+        ),
+        MultiFileModel(
+            "lfm3-vl-2b-q4_k_m",
+            "LiquidAI LFM3-VL 2B Q4_K_M",
+            LLAMA,
+            MULTIMODAL,
+            memoryBytes = 1_900_000_000L,
+            downloadBytes = 1_478_623_840L,
+            files = listOf(
+                ModelFile(
+                    "https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/1add221a5ea6c047fcf1eaaf2d247939d7cf8849/LFM3-VL-2B-Q4_K_M.gguf",
+                    "LFM3-VL-2B-Q4_K_M.gguf",
+                    1_099_627_808L,
+                ),
+                ModelFile(
+                    "https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/resolve/1add221a5ea6c047fcf1eaaf2d247939d7cf8849/mmproj-LFM3-VL-2B-BF16.gguf",
+                    "mmproj-LFM3-VL-2B-BF16.gguf",
+                    378_996_032L,
+                ),
+            ),
+        ),
+        MultiFileModel(
+            "qwen3-vl-2b-instruct-q4_k_m",
+            "Qwen3-VL 2B Instruct Q4_K_M",
+            LLAMA,
+            MULTIMODAL,
+            memoryBytes = 2_400_000_000L,
+            downloadBytes = 1_552_463_168L,
+            files = listOf(
+                ModelFile(
+                    "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+                    "Qwen3VL-2B-Instruct-Q4_K_M.gguf",
+                    1_107_409_952L,
+                ),
+                ModelFile(
+                    "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
+                    "mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf",
+                    445_053_216L,
+                ),
+            ),
+        ),
+        MultiFileModel(
+            "qwen3-vl-4b-instruct-q4_k_m",
+            "Qwen3-VL 4B Instruct Q4_K_M",
+            LLAMA,
+            MULTIMODAL,
+            memoryBytes = 4_000_000_000L,
+            downloadBytes = 2_951_255_968L,
+            files = listOf(
+                ModelFile(
+                    "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/resolve/1cd86afb9a95c410a6038ab3b40d8b578c892266/Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+                    "Qwen3VL-4B-Instruct-Q4_K_M.gguf",
+                    2_497_281_664L,
+                ),
+                ModelFile(
+                    "https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct-GGUF/resolve/1cd86afb9a95c410a6038ab3b40d8b578c892266/mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+                    "mmproj-Qwen3VL-4B-Instruct-Q8_0.gguf",
+                    453_974_304L,
+                ),
+            ),
         ),
     )
 
@@ -955,6 +1168,17 @@ internal object ModelCatalog {
             EMBEDDING,
             memoryBytes = 6L * 1_024L * 1_024L * 1_024L,
             downloadBytes = 4_625_233_184L,
+        ),
+
+        // Gemma
+        SingleFileModel(
+            "embeddinggemma-2-q4_k_xl",
+            "Google EmbeddingGemma 2 Q4_K_XL",
+            "https://huggingface.co/unsloth/embeddinggemma-2-GGUF/resolve/031f0d4b35536f69ab3509d4893c923264fcf253/embeddinggemma-2-UD-Q4_K_XL.gguf",
+            LLAMA,
+            EMBEDDING,
+            memoryBytes = 450_000_000L,
+            downloadBytes = 175_673_856L,
         ),
 
         // --- Embeddings (ONNX, RAG) -------------------------------------------
