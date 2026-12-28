@@ -271,8 +271,8 @@ internal object ModelCatalog {
             "https://huggingface.co/LiquidAI/LFM2.5-2.6B-GGUF/resolve/main/LFM2.5-2.6B-Q4_K_M.gguf",
             LLAMA,
             LANGUAGE,
-            1_674_000_000,
-            supportsThinking = true
+            1_674_000_000
+            // Always thinks and has no switch for it, so it does not claim one.
         ),
         // Gemma
         // Gemma 4 license: Google's Gemma Terms of Use (https://ai.google.dev/gemma/terms),
@@ -554,6 +554,7 @@ internal object ModelCatalog {
             LANGUAGE,
             memoryBytes = 3_400_000_000L,
             downloadBytes = 2_837_072_864L,
+            // Wrote no reasoning when tested. Turning thinking off made it drop its tool-call tags.
         ),
         SingleFileModel(
             "nemotron-3.5-bolt-e2b-q4_k_m",
@@ -647,9 +648,8 @@ internal object ModelCatalog {
             ),
         ),
         // NOTE: LFM2.5-VL-3B-MLX-4bit is intentionally NOT registered. MLX is an
-        // Apple-silicon runtime; there is no MLX engine on Android (see the
-        // Ternary-Bonsai note in `llm` above, and HuggingFaceHubClient's GGUF-only
-        // search sets). The GGUF row above is the runnable variant on this platform.
+        // Apple-silicon runtime; there is no MLX engine on Android (see
+        // HuggingFaceHubClient's GGUF-only search sets). The GGUF row above is the runnable variant on this platform.
         // Gemma
         MultiFileModel(
             "gemma-4-e2b-it-q8_0", "Gemma 4 E2B IT Q8_0 (Experimental)", LLAMA, MULTIMODAL, 3_000_000_000,
