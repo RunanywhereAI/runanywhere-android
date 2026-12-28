@@ -537,6 +537,16 @@ internal object ModelCatalog {
             supportsThinking = true,
         ),
         SingleFileModel(
+            "ternary-bonsai-2-9b-q2_0",
+            "PrismML Bonsai 2 9B Q2_0",
+            "https://huggingface.co/prism-ml/Ternary-Bonsai-2-9B-gguf/resolve/82265ccc78ddaac4700286a35e9badcc32376dd9/Ternary-Bonsai-2-9B-Q2_0.gguf",
+            LLAMA,
+            LANGUAGE,
+            memoryBytes = 3_200_000_000L,
+            downloadBytes = 2_556_640_128L,
+            supportsThinking = true,
+        ),
+        SingleFileModel(
             "nemotron-3-nano-4b-q4_k_m",
             "NVIDIA Nemotron 3 Nano 4B Q4_K_M",
             "https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-GGUF/resolve/ba223d14e45525f7fae81db77ea8cabeb2fc6c25/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf",
